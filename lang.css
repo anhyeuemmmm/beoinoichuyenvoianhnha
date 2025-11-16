@@ -1,0 +1,267 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(120deg, #ffeaf4, #ffd6ec, #ffe1f7, #ffd6ec, #ffeaf4, #fbb1d2, #f8b7e3, #fbb1d2);
+            background-size: 400% 400%;
+            animation: pink-move 12s ease-in-out infinite alternate;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+                @keyframes pink-move {
+                        0% { background-position: 0% 50%; }
+                        25% { background-position: 50% 100%; }
+                        50% { background-position: 100% 50%; }
+                        75% { background-position: 50% 0%; }
+                        100% { background-position: 0% 50%; }
+                }
+
+/* Bong bóng nổi lên */
+.bubble {
+    position: fixed;
+    bottom: -100px;
+    border-radius: 50%;
+    opacity: 0.5;
+    z-index: 0;
+    animation: bubble-float 12s linear infinite;
+    pointer-events: none;
+}
+.bubble.pink { background: #fbb1d2; width: 60px; height: 60px; left: 10%; animation-duration: 10s; }
+.bubble.light { background: #fad2e5; width: 40px; height: 40px; left: 30%; animation-duration: 13s; }
+.bubble.deep { background: #f8a0d1; width: 80px; height: 80px; left: 60%; animation-duration: 15s; }
+.bubble.tiny { background: #ffd6ec; width: 30px; height: 30px; left: 80%; animation-duration: 9s; }
+
+@keyframes bubble-float {
+    0% { transform: translateY(0) scale(1); opacity: 0.5; }
+    80% { opacity: 0.7; }
+    100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+}
+
+/* Trái tim nổi lên */
+.heart-float {
+    position: fixed;
+    bottom: -60px;
+    font-size: 2.5em;
+    z-index: 0;
+    animation: heart-float 10s linear infinite;
+    pointer-events: none;
+}
+.heart-float.h1 { left: 20%; animation-delay: 0s; }
+.heart-float.h2 { left: 40%; animation-delay: 3s; }
+.heart-float.h3 { left: 60%; animation-delay: 6s; }
+.heart-float.h4 { left: 80%; animation-delay: 1.5s; }
+
+@keyframes heart-float {
+    0% { transform: translateY(0) scale(1); opacity: 0.7; }
+    80% { opacity: 1; }
+    100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+}
+
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+        h1 {
+            font-family: 'Pacifico', 'Zeyada', cursive, sans-serif;
+            font-size: 3.5em;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ff4fa3 0%, #f38cc5 40%, #a259c6 80%, #7b2ff2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: #ff4fa3;
+            text-shadow:
+                0 2px 16px #fff,
+                0 0px 2px #fff,
+                0 4px 32px #f38cc5,
+                2px 2px 12px #a259c6,
+                0 1px 0 #fff,
+                0 0 12px #d379a4,
+                0 0 0 #fff,
+                0 0 4px #fff;
+            letter-spacing: 2px;
+            filter: drop-shadow(0 2px 12px #fbb1d2) drop-shadow(0 0 2px #fff);
+            -webkit-text-stroke: 1.5px #fff6fbcc;
+            text-stroke: 1.5px #fff6fbcc;
+        }
+
+        .game-container {
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 700px;
+    width: 100%;
+    height: auto;
+    margin: 40px auto 20px auto;
+    position: relative;
+        }
+
+        .card {
+    z-index: 3;
+            width: 180px;
+            height: 180px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #f8b7e3, #f38cc5, #fbb1d2, #f38cc5, #f8b7e3);
+            background-size: 300% 300%;
+            animation: card-gradient-move 3s ease-in-out infinite alternate;
+            color: white;
+            border: 3px solid #fff;
+@keyframes card-gradient-move {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #48cae4, #023e8a);
+            color: white;
+            transform: rotateY(180deg);
+            border: 3px solid #fff;
+            padding: 0;
+        }
+
+        .card:hover .card-inner {
+            transform: scale(1.05);
+        }
+
+        .card.flipped:hover .card-inner {
+            transform: rotateY(180deg) scale(1.05);
+        }
+
+        .card.matched {
+            pointer-events: none;
+        }
+
+        .card.matched .card-inner {
+            opacity: 1;
+        }
+
+        .stats {
+            color: white;
+            text-align: center;
+            margin-top: 30px;
+            font-size: 1.2em;
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #ee99d2, #f38cc5);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 600px) {
+            .game-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                max-width: 480px;
+            }
+            .card {
+                width: 400px;
+                height: 400px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+        }
+        .btn-row{
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px; /* giữ chỗ để nút không “nhảy” layout */
+}
+
+.reset-btn.gift {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+.reset-btn.gift.show {
+  opacity: 1;
+  transform: scale(1);
+  display: inline-block !important;
+}
+.btn-row{
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.reset-btn.gift {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+.reset-btn.gift.show {
+  opacity: 1;
+  transform: scale(1);
+  display: inline-block !important;
+}
+/* Khi dùng grid, thẻ là static */
+.game-container .card {
+    position: static;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+/* Dễ bấm nhưng không tràn lố */
+.card:hover { z-index: 2; }
+.card:hover .card-inner { transform: scale(1.03); }  /* nhẹ thôi để không chạm nhau */
+
+/* Mobile thu nhỏ tổng thể một chút */
+@media (max-width: 420px){
+  .game-container { transform: scale(.9); transform-origin: top center; }
+}

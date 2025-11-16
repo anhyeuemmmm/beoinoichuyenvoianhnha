@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bé Yêu Của Anh</title>
+  <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Short+Stack&amp;family=Homemade+Apple&amp;display=swap'>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  
+   <!-- NHẠC -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="nhac.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Bong bóng nổi lên -->
+  <div class="bubble pink"></div>
+  <div class="bubble light"></div>
+  <div class="bubble deep"></div>
+  <div class="bubble tiny"></div>
+
+  <!-- Trái tim nổi lên -->
+ <div class="heart-float h1">💖</div>
+  <div class="heart-float h2">💕</div>
+  <div class="heart-float h3">💗</div>
+  <div class="heart-float h4">❤️</div>
+  
+  <div class="paper image">
+    <p style="color: rgb(247, 152, 204);">I love You Pặc Pặc</p>
+
+    <img src="img/cute4.jpg" alt="">
+  </div>
+
+  <!-- Other paper elements... -->
+
+    <!-- Thêm các tờ giấy có ảnh mới -->
+    <div class="paper image">
+      <p style="color: rgb(247, 152, 204);">Làm người yêu anh nha</p>
+      <img src="img/cute3.jpg" alt="">
+    </div>
+    <div class="paper image">
+      <p style="font-size: 32px; color: rgb(247, 152, 204);">Thật sự anh yêu em nhiều lắm...</p>
+      <img src="img/cute5.jpg" alt="">
+    </div>
+    <div class="paper image">
+      <p>Em thích anh vì lý do gì?</p>
+      <img src="img/cute6.jpg" alt="">
+    </div>
+
+    <div class="paper image">
+      <p style="color: rgb(247, 152, 204);">Em có yêu anh không hả ?</p>
+      <img src="img/cute1.jpg" alt="">
+    </div>
+
+  <div class="paper red">
+    <p class="p1" style="color: rgb(247, 152, 204);">Bằng bằng tym</p>
+    <img src="img/cute2.jpg" alt="">
+    
+  </div>
+
+  <div class="paper">
+    <p class="p1" style="color: rgb(247, 152, 204);">Em thật dễ thương</p>
+    <p class="p1" style="text-align: center;">Amazing❤️</p>
+  </div>
+
+  <div class="paper">
+    <p style="font-size: 32px;  color: rgb(247, 152, 204);">Ngàn lời anh muốn nói rằng</p>
+    <img src="img/cute.jpg" alt="">
+  </div>
+  
+  <script>
+    // Đồng bộ hiệu ứng background động khi chuyển trang
+    (function() {
+      const animDuration = 12000; // ms, giống trong CSS
+      const start = localStorage.getItem('bg_anim_start');
+      if (start) {
+        const now = performance.now();
+        const diff = (now - Number(start)) % animDuration;
+        document.body.style.animationDelay = `-${diff}ms`;
+        // Xóa để lần sau không bị lệch
+        localStorage.removeItem('bg_anim_start');
+      }
+    })();
+
+    // Check if the device is a mobile device
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    // Dynamically load the appropriate script based on the device type
+    const script = document.createElement('script');
+    script.src = isMobile ? './mobile.js' : './script.js';
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>

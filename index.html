@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bé Yêu Của Anh</title>
+  <link rel="stylesheet" href="style1.css"/>
+</head>
+<body>
+
+  <!-- 🎵 NHẠC NỀN (ẩn) -->
+  <audio id="bgMusic" autoplay loop muted>
+    <source src="nhac.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    // Bỏ mute sau khi người dùng click bất kỳ vào trang
+    window.addEventListener("click", function() {
+      const audio = document.getElementById("bgMusic");
+      audio.muted = false;
+      audio.play().catch(() => {});
+    });
+  </script>
+
+  <div class="matrix-bg" id="matrixBg"></div>
+
+  <div class="terminal-container">
+    <div class="terminal-header">
+      <div class="terminal-buttons"></div>
+      <div class="terminal-title marquee-title">
+        <span class="marquee-title-text">Công chúa cute xinh gái đáng iu trong lòng anh...</span>
+      </div>
+    </div>
+
+    <!-- LƯỚI 70/30 -->
+    <div class="terminal-grid">
+      <!-- Trái 70% -->
+      <div class="terminal-content" id="loginScreen">
+        <div class="boot-sequence" id="bootSequence">
+          <div class="boot-line">Khởi động trái tym...</div>
+          <div class="boot-line">Đang kết nối tới trái tym của em...</div>
+          <div class="boot-line">Đảm bảo kết nối ổn định...</div>
+          <div class="boot-line">Xâm nhập thành công...!</div>
+          <div class="boot-line">Chờ trái tym em đồng ý...</div>
+        </div>
+
+        <div class="login-prompt">
+          <div class="marquee-box">
+            <p>══════════════════════════════════════</p>
+            <div class="marquee-text">
+                 &nbsp; Vũ Hoài Trâm Anh &nbsp;
+            </div>
+            <p>══════════════════════════════════════</p>
+          </div>
+
+          <div class="input-line">
+            <span class="prompt">Hãy nhập password rằng là: emyeuanh</span>
+          </div>
+
+          <div class="input-line">
+            <span class="prompt">Nhập đuy:</span>
+            <input type="password" class="password-input" id="passwordInput" autocomplete="off">
+          </div>
+
+          <div id="errorMessage" class="error-message" style="display:none;"></div>
+          <div id="successMessage" class="success-message" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- Phải 30% -->
+      <div class="terminal-content1">
+        <img src="img/anh6.jpg" alt="Ảnh" class="login-img-2col"/>
+      </div>
+    </div>
+  </div>
+
+  <script src="style1.js"></script>
+</body>
+</html>
